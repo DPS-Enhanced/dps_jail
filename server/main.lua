@@ -57,6 +57,17 @@ local function move(src, where)
     end)
 end
 
+---Whether this character already has belongings held by the inventory. The inventory keeps
+---them in the database under the citizen ID, so they outlast a restart.
+---@param citizenId string
+---@return boolean stored true also when it cannot be checked, so nothing is ever overwritten
+local function hasStoredBelongings(citizenId)
+    local ok, found = pcall(function()
+        return exports.oxmysql:scalar_async('SELECT 1 FROM ox_inventory WHERE name = ? LIMIT 1', { citizenId })
+    end)
+    return not ok or found ~= nil
+end
+
 ---@return vector4 cell
 local function aCell()
     nextCell = nextCell % #config.cells + 1
@@ -98,15 +109,14 @@ local function jailPlayer(src, minutes, by)
     save(src, minutes * 60)
 
     -- A prisoner who is sentenced again while already inside gets a new clock and nothing else:
-    -- their things were taken the first time, and they have had their pocket money.
-    if not already then
-        if config.takeItems then
-            pcall(function() exports.ox_inventory:ConfiscateInventory(src) end)
-            tell(src, locale('items_taken'), 'inform')
-        end
-        if config.pocketMoney > 0 then
-            player.Functions.AddMoney('cash', config.pocketMoney, 'jail-pocket-money')
-        end
+    -- their things were taken the first time. Taking them twice would write an empty bag over
+    -- the stored one, so the store itself is checked, not only this script's memory.
+    --
+    -- No money is handed out here. New cash on every jailing could be farmed by an officer and
+    -- a friend.
+    if config.takeItems and not already and not hasStoredBelongings(player.PlayerData.citizenid) then
+        pcall(function() exports.ox_inventory:ConfiscateInventory(src) end)
+        tell(src, locale('items_taken'), 'inform')
     end
 
     move(src, aCell())
@@ -210,6 +220,18 @@ end)
 -- The clock, and the fence
 -- ---------------------------------------------------------------------------------------------
 
+---A prisoner was found outside the fence. THE ONE PLACE that decides what happens then.
+---
+---Today they are put back. A break-out is planned: when it is built it changes this function
+---and nothing else, for example to raise a call to police and let them run.
+---@param src integer
+---@param sentence Sentence
+local function foundOutside(src, sentence)
+    move(src, aCell())
+    tell(src, locale('put_back'), 'error')
+    report('put_back', { citizen = sentence.cid })
+end
+
 CreateThread(function()
     local sinceSave, sinceFence = 0, 0
 
@@ -238,12 +260,10 @@ CreateThread(function()
         if sinceFence >= config.fenceEvery then
             sinceFence = 0
 
-            for src in pairs(serving) do
+            for src, sentence in pairs(serving) do
                 local ped = GetPlayerPed(src)
                 if ped and ped ~= 0 and #(GetEntityCoords(ped) - config.centre) > config.radius then
-                    move(src, aCell())
-                    tell(src, locale('put_back'), 'error')
-                    report('put_back', { citizen = serving[src].cid })
+                    foundOutside(src, sentence)
                 end
             end
         end

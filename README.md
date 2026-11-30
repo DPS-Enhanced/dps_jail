@@ -18,8 +18,12 @@ out, or say they escaped.
   with the character, so a restart does not lose it and logging back in carries on.
 - **Nobody walks out.** Every few seconds the server measures where each prisoner is. Anyone
   found outside the walls is put back.
-- **A prisoner's things are taken on the way in and given back on release.** They get a little
-  cash for the canteen.
+- **Everything a prisoner is carrying is taken on the way in and given back on release.** That
+  means all of it: weapons, phone, ID, keys, food. The inventory holds it in the database under
+  the character, so it outlasts a server restart in the middle of a sentence. A prisoner who is
+  sentenced again while inside does not have their stored things overwritten.
+- **No money is handed out.** The Qbox prison gave new cash on every jailing, which an officer
+  and a friend could farm.
 - **Release is automatic** when the time is served: their things come back and they are put
   outside the front gate.
 - **Staff or police can let someone out early** with the release call.
@@ -38,6 +42,7 @@ closed here.
 | Any player could unlock any locked door on the server through the gate event | That event is not here |
 | Any player could set the prison alarm off for everyone | That event is not here |
 | A prisoner lost their job on the way in | They keep it |
+| New cash was handed out on every jailing | None is |
 
 There is **no net event at all** that jails or releases. Only a server script can, through the
 two calls below.
@@ -74,6 +79,7 @@ Sent through `dps_core`. With no `dps_core`, nothing is reported and nothing bre
 - [ox_lib](https://github.com/overextended/ox_lib)
 - [ox_inventory](https://github.com/overextended/ox_inventory), or the
   [DPS inventory](https://github.com/DPS-Enhanced/dps_inventory), for taking and returning items
+- [oxmysql](https://github.com/overextended/oxmysql)
 
 Do not run it beside `qbx_prison`. It takes that script's place.
 
@@ -82,7 +88,7 @@ Do not run it beside `qbx_prison`. It takes that script's place.
 It comes with the pack. `ensure [dps]` starts it. On start the server console prints:
 
 ```
-[dps_jail] v0.1.0 ready: 2 cell points, longest sentence 240 minutes
+[dps_jail] v0.1.0 ready: 2 cell points, longest sentence 60 minutes
 ```
 
 ## Settings
@@ -90,8 +96,7 @@ It comes with the pack. `ensure [dps]` starts it. On start the server console pr
 All in `config/server.lua`. They live on the server only.
 
 ```lua
-maxMinutes = 240,       -- the longest sentence one call can give
-pocketMoney = 80,       -- cash on the way in
+maxMinutes = 60,        -- the longest sentence one call can give
 takeItems = true,       -- take everything on the way in, give it back on release
 cells = { ... },        -- where a prisoner is put. A plain list of places.
 release = vec4(...),    -- where a released prisoner is put
@@ -109,11 +114,16 @@ Not built yet.
 
 - Time that also counts while logged out, as a setting.
 - Prison work that takes time off a sentence, decided by the server.
-- Break-outs, worked from the server.
+- Break-outs, worked from the server. One function in `server/main.lua`, `foundOutside`,
+  decides what happens when a prisoner is found outside the fence. Today it puts them back. A
+  break-out changes that one function.
+- A canteen, paid from the prisoner's own bank or with prison credit that cannot leave the gate.
+  Never with new money.
+- Booking at a desk with the target eye, in place of a command.
+- The sentence written to the police record.
 - Sentences for NPCs on the same record as players.
 - Prison clothes.
 - More than one prison.
-- A canteen.
 - The time left, shown on the DPS HUD.
 
 ## Known limits
@@ -128,8 +138,7 @@ Not built yet.
 ## Credit
 
 Built on [qbx_prison](https://github.com/Qbox-project/qbx_prison) by the Qbox Project, GPL-3.0.
-The two call names, the taking and returning of items, the pocket money and the places come from
-it. The clock and the fence are written fresh.
+The two call names, the taking and returning of items and the places come from it. The clock and the fence are written fresh.
 
 ## Licence
 

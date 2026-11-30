@@ -3,10 +3,7 @@
 
 Config = {
     -- The longest sentence one call can give, in minutes. A longer one is cut to this.
-    maxMinutes = 240,
-
-    -- Cash a prisoner is given on the way in, for the canteen.
-    pocketMoney = 80,
+    maxMinutes = 60,
 
     -- Take everything a prisoner is carrying on the way in, and give it back on release.
     takeItems = true,
