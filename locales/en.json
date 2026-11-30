@@ -1,0 +1,8 @@
+{
+    "jailed_for": "You are in jail for %d minutes.",
+    "still_serving": "You are still in jail. %d minutes to go.",
+    "items_taken": "Your things were taken. You get them back on release.",
+    "items_back": "Your things were given back.",
+    "released": "You are free to go.",
+    "put_back": "You cannot leave. You were put back inside."
+}
