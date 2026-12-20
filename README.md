@@ -128,7 +128,6 @@ Not built yet.
 
 ## Known limits
 
-- **Not yet tried in game.** It starts clean on the test server.
 - The two cell points are outdoors in the yard and have not been stood on in game.
 - A prisoner who dies and wakes at a hospital is put back by the fence check, up to five seconds
   later.
@@ -147,5 +146,4 @@ GPL-3.0-or-later. See `LICENSE`.
 ## Recent changes
 
 - **29 November 2026, v0.1.0.** First version: jail, release, a server clock that is saved with
-  the character, the fence, items taken and returned, and reports. Starts clean on FiveM for
-  GTAV Enhanced. Not yet tried in game.
+  the character, the fence, items taken and returned, and reports.
