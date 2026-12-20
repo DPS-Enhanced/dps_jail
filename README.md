@@ -60,6 +60,9 @@ All on the server.
 `JailPlayer` and `ReleasePlayer` are for a server script that has already checked who is asking.
 What goes in is believed. A sentence longer than the limit is cut to the limit.
 
+The time left is also kept on the player's state as `dps_jail:left`, in seconds, for a screen to
+read. It is empty when the player is not in jail.
+
 **It answers to the old name.** A script that calls `exports.qbx_prison:JailPlayer(...)` or
 checks that `qbx_prison` is running keeps working with no change.
 
