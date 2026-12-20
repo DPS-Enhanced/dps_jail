@@ -58,7 +58,11 @@ All on the server.
 | `exports.dps_jail:TimeLeft(source)` | seconds | How long they still have. 0 when not in jail. |
 
 `JailPlayer` and `ReleasePlayer` are for a server script that has already checked who is asking.
-What goes in is believed. A sentence longer than the limit is cut to the limit.
+What goes in is believed. A sentence longer than the limit is cut to the limit. A call with
+under 1 minute returns `false`.
+
+The time left is saved every 30 seconds, in whole minutes, rounded up, in the character's
+`injail` metadata.
 
 The time left is also kept on the player's state as `dps_jail:left`, in seconds, for a screen to
 read. It is empty when the player is not in jail.
