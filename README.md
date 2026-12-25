@@ -80,6 +80,10 @@ Sent through `dps_core`. With no `dps_core`, nothing is reported and nothing bre
 | `jail.released` | A player is let out | citizen, early |
 | `jail.put_back` | A prisoner was found outside | citizen |
 
+## Credit
+
+Built on [qbx_prison](https://github.com/Qbox-project/qbx_prison) by the Qbox Project.
+
 ## Requirements
 
 - [qbx_core](https://github.com/Qbox-project/qbx_core)
