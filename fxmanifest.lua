@@ -3,7 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'dps_jail'
-author 'DPS Enhanced. Built on qbx_prison by the Qbox Project.'
+author 'DPS Enhanced'
 description 'Jail for Qbox. The server keeps the sentence: a prisoner cannot shorten it, walk out, or fake an escape. Police hands a prisoner over with one call.'
 repository 'https://github.com/DPS-Enhanced/dps_jail'
 version '0.1.0'
